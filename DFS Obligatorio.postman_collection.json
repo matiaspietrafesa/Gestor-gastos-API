@@ -1,0 +1,2511 @@
+{
+	"info": {
+		"_postman_id": "2538b2a5-8da0-4765-a32c-6ecbc5f4c796",
+		"name": "DFS Obligatorio",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48825895",
+		"_collection_link": "https://matiaspietrafesa1-9801566.postman.co/workspace/Matias-Pietrafesa's-Workspace~010b4a42-522b-49c0-8480-8725a528a54c/collection/48825895-2538b2a5-8da0-4765-a32c-6ecbc5f4c796?action=share&source=collection_link&creator=48825895"
+	},
+	"item": [
+		{
+			"name": "Usuario",
+			"item": [
+				{
+					"name": "Registro",
+					"item": [
+						{
+							"name": "register exitoso",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const randomPassword = pm.variables.replaceIn(\"{{$randomPassword}}\");\r",
+											"pm.variables.set('pass', randomPassword);\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.collectionVariables.set('username', pm.request.body.raw ? JSON.parse(pm.request.body.raw).username : '');",
+											"",
+											"pm.collectionVariables.set('email', pm.request.body.raw ? JSON.parse(pm.request.body.raw).email : '');",
+											"",
+											"pm.collectionVariables.set('password', pm.request.body.raw ? JSON.parse(pm.request.body.raw).password : '');",
+											"",
+											"pm.collectionVariables.set(\"token\", pm.response.json().token);",
+											"pm.collectionVariables.set(\"cuentaId\", pm.response.json().cuentaId);",
+											"",
+											"pm.test(\"Status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"pm.test(\"Response has message\", function () {",
+											"    pm.response.to.have.jsonBody('message');",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"{{pass}}\",\r\n    \"confirmPassword\": \"{{pass}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/register",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error register usuario ya existe",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const randomPassword = pm.variables.replaceIn(\"{{$randomPassword}}\");\r",
+											"pm.variables.set('pass', randomPassword);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 409\", function () {\r",
+											"    pm.response.to.have.status(409);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"{{pass}}\",\r\n    \"confirmPassword\": \"{{pass}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/register",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error register email ya existe",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const randomPassword = pm.variables.replaceIn(\"{{$randomPassword}}\");\r",
+											"pm.variables.set('pass', randomPassword);\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 409\", function () {\r",
+											"    pm.response.to.have.status(409);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\": \"{{email}}\",\r\n    \"password\": \"{{pass}}\",\r\n    \"confirmPassword\": \"{{pass}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/register",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error register contraseña no cumple minimo",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const randomPassword = pm.variables.replaceIn(\"{{$randomPassword}}\");\r",
+											"pm.variables.set('pass', randomPassword);\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"12345\",\r\n    \"confirmPassword\": \"12345\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/register",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error register contraseña no coincide",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const randomPassword = pm.variables.replaceIn(\"{{$randomPassword}}\");\r",
+											"pm.variables.set('pass', randomPassword);\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"Abcd1234\",\r\n    \"confirmPassword\": \"4321dcbA\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/register",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"item": [
+						{
+							"name": "login por usuario",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/login",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "login usuario no existe",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"santiago\",\r\n    \"password\": \"Abcd1234\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/login",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "login contraseña incorrecta",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"matias\",\r\n    \"password\": \"4321dcbA\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/auth/login",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "planes",
+					"item": [
+						{
+							"name": "crear cuenta para request limite",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.collectionVariables.set(\"cuentaId\", pm.response.json().cuenta._id);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"moneda\": \"UYU\",\r\n    \"nombre\": \"Cuenta en Pesos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "limite de registros del plan",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"// === Pre-request Script ===\r",
+											"// Repite esta request 10 veces\r",
+											"\r",
+											"const TOTAL = 10;                         // Cambia este número si quieres más/menos repeticiones\r",
+											"let i = Number(pm.environment.get('loop_i') || 0);\r",
+											"\r",
+											"// Incrementa el contador en cada pasada\r",
+											"i += 1;\r",
+											"pm.environment.set('loop_i', i);\r",
+											"\r",
+											"// Decide el \"siguiente\" request\r",
+											"if (i < TOTAL) {\r",
+											"  // Vuelve a ejecutar esta misma request al terminar\r",
+											"  postman.setNextRequest(pm.info.requestName);\r",
+											"} else {\r",
+											"  // Detén el bucle y limpia el contador\r",
+											"  postman.setNextRequest(\"registro 11 con plan plus\");\r",
+											"  pm.environment.unset('loop_i');\r",
+											"}\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "registro 11 con plan plus",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 403\", function () {\r",
+											"    pm.response.to.have.status(403);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "cambiar plan exitoso",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.collectionVariables.set(\"token\", pm.response.json().token);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/usuario/alternar-plan/",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"usuario",
+										"alternar-plan",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "registro 11 con plan premium",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "alternar plan error",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/usuario/alternar-plan",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"usuario",
+										"alternar-plan"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Cuenta",
+			"item": [
+				{
+					"name": "Crear",
+					"item": [
+						{
+							"name": "crear Cuenta exitoso",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.collectionVariables.set(\"cuentaId\", pm.response.json().cuenta._id);\r",
+											"\r",
+											"pm.test(\"Status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"moneda\": \"UYU\",\r\n    \"nombre\": \"Cuenta en Pesos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear Cuenta sin moneda",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"nombre\": \"Cuenta en Pesos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear Cuenta sin nombre",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"moneda\": \"UYU\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear Cuenta sin token",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 401 \", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"moneda\": \"UYU\",\r\n    \"nombre\": \"Cuenta en Pesos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Obtener",
+					"item": [
+						{
+							"name": "obtener cuenta exitoso",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Response has expected account properties\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData).to.be.an(\"object\");",
+											"    pm.expect(jsonData).to.have.property(\"cuenta\");",
+											"    pm.expect(jsonData.cuenta).to.have.property(\"_id\");",
+											"    pm.expect(jsonData.cuenta).to.have.property(\"userId\");",
+											"    pm.expect(jsonData.cuenta).to.have.property(\"moneda\");",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/{{cuentaId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"{{cuentaId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error obtener cuenta sin token",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/{{cuentaId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"{{cuentaId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error no existe la cuenta",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/68e02467021ea8acebcaaaaa",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"68e02467021ea8acebcaaaaa"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Transaccion",
+			"item": [
+				{
+					"name": "Crear",
+					"item": [
+						{
+							"name": "crear transaccion ingreso exitoso",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.collectionVariables.set(\"transaccionId\", pm.response.json().transaccion._id);\r",
+											"\r",
+											"pm.test(\"Status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has message\", function () {\r",
+											"    pm.response.to.have.jsonBody(\"message\");\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion egreso exitoso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"egreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 200,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"comida\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion sin tipo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion sin cuenta",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion con cuenta erroneo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"68e3abf5f4d97fa6754045d2\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion con monto negativo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": -500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion sin monto",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"impuestos\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crear transaccion sin categoria",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"ingreso\",\r\n  \"fecha\": \"2025-06-01T00:00:00Z\",\r\n  \"monto\": 500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/crear",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"crear"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Modificar",
+					"item": [
+						{
+							"name": "modificar transaccion",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"cuenta\": \"{{cuentaId}}\",\r\n  \"tipo\": \"egreso\",\r\n  \"fecha\": \"2022-06-01T00:00:00Z\",\r\n  \"monto\": 1500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"ropa\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "error en modificacion",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modificar transaccion con id erroneo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 404\", function () {",
+											"    pm.response.to.have.status(404);",
+											"});",
+											"",
+											"pm.test(\"Response has error\", function () {",
+											"    pm.response.to.have.jsonBody('error');",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"categoria\": \"ropa\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/68e6a34919302257a64b16cb",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"68e6a34919302257a64b16cb"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modificar transaccion con monto menor a 1",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"monto\": 0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modificar transaccion monto string",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"monto\": \"manya sos mi locura\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modificar transaccion tipo no valido",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"tipo\": \"no valido\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modificar transaccion fecha futura",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"fecha\": \"2030-06-01T00:00:00Z\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modificar con token erroneo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 403\", function () {\r",
+											"    pm.response.to.have.status(403);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ZTZhZjFiYWJhZGI3Y2YzYmMzNGFhMSIsInVzZXJuYW1lIjoiUmVzc2llMzQiLCJwbGFuIjoicGx1cyIsImlhdCI6MTc1OTk0ODU3MSwiZXhwIjoxNzYwMDM0OTcxfQ.ZsfgKat_GnI6-KiOtPFOwzAmrWZTXih8A_8R48eoysY",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"tipo\": \"egreso\",\r\n  \"fecha\": \"2022-06-01T00:00:00Z\",\r\n  \"monto\": 1500,\r\n  \"descripcion\": \"Descripción opcional que puede estar vacía o hasta 140 caracteres.\",\r\n  \"categoria\": \"ropa\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/modificar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"modificar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Obtener",
+					"item": [
+						{
+							"name": "obtener transaccion por id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/obtener/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"obtener",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "obtener transaccion por id error",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 404\", function () {\r",
+											"    pm.response.to.have.status(404);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/obtener/68e3b0b99e87bb8fe5b0cea7",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"obtener",
+										"68e3b0b99e87bb8fe5b0cea7"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "obtener transaccion por id sin token",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/obtener/68e3b0b99e87bb8fe5b0cea7",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"obtener",
+										"68e3b0b99e87bb8fe5b0cea7"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "total ingresos",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/total-ingresos/{{cuentaId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"total-ingresos",
+										"{{cuentaId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "total egresos",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/cuenta/total-egresos/{{cuentaId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"cuenta",
+										"total-egresos",
+										"{{cuentaId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "filtrar transacciones",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/filtrar",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"filtrar"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Eliminar",
+					"item": [
+						{
+							"name": "eliminar transaccion",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('message');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/eliminar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"eliminar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "eliminar transaccion con id erroneo",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/eliminar/68e3b0b99e87bb8fe5b0cea7",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"eliminar",
+										"68e3b0b99e87bb8fe5b0cea7"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "eliminar transaccion sin token",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response has error\", function () {\r",
+											"    pm.response.to.have.jsonBody('error');\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{dev}}/v1/transaccion/eliminar/{{transaccionId}}",
+									"host": [
+										"{{dev}}"
+									],
+									"path": [
+										"v1",
+										"transaccion",
+										"eliminar",
+										"{{transaccionId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "dev",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "cuentaId",
+			"value": ""
+		},
+		{
+			"key": "transaccionId",
+			"value": ""
+		},
+		{
+			"key": "username",
+			"value": ""
+		},
+		{
+			"key": "email",
+			"value": ""
+		},
+		{
+			"key": "password",
+			"value": ""
+		}
+	]
+}
